@@ -124,6 +124,7 @@ form.box{display:grid;gap:.7rem;margin-top:1.4rem}
 <div class="wrap">
 <h2>Music</h2>
 <iframe title="G STAR★ on Spotify" style="border-radius:12px;display:block;margin-bottom:2rem" src="https://open.spotify.com/embed/artist/2ovfJYlg9tjcnZBTozMUFU?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<p class="meta"><a href="https://open.spotify.com/artist/2ovfJYlg9tjcnZBTozMUFU" target="_blank" rel="noopener">Open G STAR★ on Spotify</a> if the player above stays blank.</p>
 <iframe title="G STAR★ on Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;background:transparent;display:block;margin-bottom:2rem" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ke/artist/g-star/1795283137" loading="lazy"></iframe>
 <div class="releases" id="releases"></div>
 </div>
@@ -163,7 +164,7 @@ form.box{display:grid;gap:.7rem;margin-top:1.4rem}
 </form>
 <p class="meta" id="signupMsg" role="status"></p>
 <nav class="legal" style="display:flex;margin-top:2rem">
-<a href="licensing.html">Licensing terms</a><a href="#">Refund and delivery</a><a href="#">Privacy</a><a href="#">Terms</a>
+<a href="licensing.html">Licensing terms</a>
 </nav>
 <p class="meta">&copy; 2026 <span id="copy"></span>. All rights reserved.</p>
 </footer>
@@ -288,7 +289,7 @@ $('releases').innerHTML=RELEASES.length?RELEASES.map(r=>`<article class="rel">
   <h3>${r.title}</h3>
   <p class="meta">${r.type}, ${r.year}. ${r.credits}</p>
   <p>${r.notes}</p>
-  <div class="row"><a class="btn" href="#">Spotify</a><a class="btn" href="#">Apple Music</a><a class="btn" href="#">YouTube</a></div>
+  <div class="row"><a class="btn" href="https://open.spotify.com/artist/2ovfJYlg9tjcnZBTozMUFU" target="_blank" rel="noopener">Spotify</a><a class="btn" href="https://music.apple.com/ke/artist/g-star/1795283137" target="_blank" rel="noopener">Apple Music</a><a class="btn" href="https://youtube.com/@g_star_3560" target="_blank" rel="noopener">YouTube</a></div>
   <div class="row"><button class="solid" data-buy="${r.id}|dl">Download ${ksh(r.dl)}</button><button data-buy="${r.id}|bundle">Bundle with extras ${ksh(r.bundle)}</button></div>
 </article>`).join(''):'<p class="meta">New releases are coming soon.</p>';
 $('services').innerHTML=SERVICES.map(([n,p])=>`<div class="service"><div><h3>${n}</h3><p class="meta">${p}</p></div><button data-svc="${n}">Request</button></div>`).join('');
@@ -360,7 +361,7 @@ audio.ontimeupdate=()=>{
   tm.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
 };
 audio.onended=()=>{pp.textContent='Play';};
-audio.onerror=()=>{ttl.textContent='Preview not uploaded yet';};
+audio.onerror=()=>{ttl.textContent='Preview not found. Upload previews/'+loaded+'.mp3 to the site.';};
 seek.oninput=()=>{if(audio.duration) audio.currentTime=seek.value/100*audio.duration;};
 
 // Clicks
