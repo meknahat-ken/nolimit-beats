@@ -133,6 +133,7 @@ form.box{display:grid;gap:.7rem;margin-top:1.4rem}
 <section id="beats">
 <div class="wrap">
 <h2>Beats</h2>
+<p class="meta"><strong>Launch offer:</strong> purchase licences at KSh 5,000 on every beat. Leases stay at KSh 3,000.</p>
 <div class="filters">
 <select id="genre" aria-label="Genre"></select>
 <select id="bpm" aria-label="BPM range">
@@ -284,7 +285,7 @@ function trackRow(b){
   return `<article class="track">
     <div class="cov"><img src="covers/${b.id}.jpg" alt=""><button data-prev="${b.id}" aria-label="Preview ${b.title}">Preview</button></div>
     <div><h3>${b.title}</h3>
-      <p class="meta">${[b.genre,b.bpm?b.bpm+' BPM':'',b.key,b.mood].filter(Boolean).join(', ')}</p>
+      <p class="meta">${[b.genre,b.bpm?b.bpm+' BPM':'',b.key,b.mood].filter(Boolean).join(', ')}</p>${b.offer?'<p class="meta"><strong>Launch offer</strong> on purchase</p>':''}
       <p class="meta">${(b.tags||[]).map(t=>'#'+t).join(' ')}</p>
       ${bars(seedOf(b),48)}</div>
     <button class="solid" data-lic="${b.id}">License from ${ksh(minPrice(b))}</button>
@@ -341,7 +342,7 @@ function openLicense(id){
   $('mt').textContent=activeBeat.title+': choose a license';
   $('licOpts').innerHTML=LICENSES.map((l,i)=>{
     const p=priceFor(activeBeat,l);
-    return `<label class="opt"><input type="radio" name="lic" value="${l.id}"${i?'':' checked'}><strong>${l.name}</strong><span>${ksh(p)}${activeBeat.bid&&l.id==='purchase'?' minimum, open to highest bidder':''}</span><small>${l.sum}</small></label>`;
+    return `<label class="opt"><input type="radio" name="lic" value="${l.id}"${i?'':' checked'}><strong>${l.name}</strong><span>${ksh(p)}${activeBeat.bid&&l.id==='purchase'?' minimum, open to highest bidder':''}${activeBeat.offer&&l.id==='purchase'?' · launch offer':''}</span><small>${l.sum}</small></label>`;
   }).join('');
   $('modal').hidden=false;
   $('closeModal').focus();
