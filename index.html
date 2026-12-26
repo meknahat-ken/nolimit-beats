@@ -9,8 +9,8 @@
 <meta property="og:description" content="Beats, licenses and music from NO LIMIT BEATS.">
 <meta property="og:site_name" content="NO LIMIT BEATS">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://meknahat-ken.github.io/nolimit-beats/">
-<link rel="canonical" href="https://meknahat-ken.github.io/nolimit-beats/">
+<meta property="og:url" content="https://nolimitbeats3560.win/">
+<link rel="canonical" href="https://nolimitbeats3560.win/">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {
@@ -19,12 +19,12 @@
   {
    "@type": "WebSite",
    "name": "NO LIMIT BEATS",
-   "url": "https://meknahat-ken.github.io/nolimit-beats/"
+   "url": "https://nolimitbeats3560.win/"
   },
   {
    "@type": "MusicGroup",
    "name": "G STAR",
-   "url": "https://meknahat-ken.github.io/nolimit-beats/",
+   "url": "https://nolimitbeats3560.win/",
    "sameAs": [
     "https://open.spotify.com/artist/2ovfJYlg9tjcnZBTozMUFU",
     "https://music.apple.com/ke/artist/g-star/1795283137",
@@ -391,14 +391,14 @@ audio.ontimeupdate=()=>{
   tm.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
 };
 audio.onended=()=>{pp.textContent='Play';};
-audio.onerror=()=>{ttl.textContent='Preview not found. Upload previews/'+loaded+'.mp3 to the site.';};
+audio.onerror=()=>{ttl.textContent='Preview not found. Check the file path for this beat in beats.js.';};
 seek.oninput=()=>{if(audio.duration) audio.currentTime=seek.value/100*audio.duration;};
 
 // Clicks
 document.addEventListener('click',e=>{
   const t=e.target;
   const p=t.closest('[data-prev]');
-  if(p){const b=BEATS.find(x=>x.id===p.dataset.prev);if(b)play(b.id,'previews/'+b.id+'.mp3',b.title+', preview');return;}
+  if(p){const b=BEATS.find(x=>x.id===p.dataset.prev);if(b)play(b.id,b.file||'previews/'+b.id+'.mp3',b.title+', preview');return;}
   const l=t.closest('[data-lic]');
   if(l){openLicense(l.dataset.lic);return;}
   const u=t.closest('[data-buy]');
