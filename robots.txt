@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://meknahat-ken.github.io/nolimit-beats/sitemap.xml
+Sitemap: https://nolimitbeats3560.win/sitemap.xml
