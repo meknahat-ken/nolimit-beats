@@ -3,14 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NO LIMIT BEATS | Beats by G STAR★</title>
-<meta name="description" content="Beats, licenses and music from NO LIMIT BEATS.">
-<meta property="og:title" content="NO LIMIT BEATS">
-<meta property="og:description" content="Beats, licenses and music from NO LIMIT BEATS.">
+<title>NO LIMIT BEATS | Beat Licences by G STAR★ (nolimitbeats3560)</title>
+<meta name="description" content="Buy lease or purchase licences for beats by G STAR at NO LIMIT BEATS (nolimitbeats3560). Pay by M-Pesa in KSh and get your files by email.">
+<meta property="og:title" content="NO LIMIT BEATS | Beat Licences by G STAR★">
+<meta property="og:description" content="Buy lease or purchase licences for beats by G STAR at NO LIMIT BEATS (nolimitbeats3560). Pay by M-Pesa in KSh and get your files by email.">
 <meta property="og:site_name" content="NO LIMIT BEATS">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nolimitbeats3560.win/">
+<meta property="og:locale" content="en_KE">
+<meta property="og:image" content="https://nolimitbeats3560.win/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NO LIMIT BEATS, beats by G STAR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NO LIMIT BEATS | Beat Licences by G STAR★">
+<meta name="twitter:description" content="Buy lease or purchase licences for beats by G STAR at NO LIMIT BEATS (nolimitbeats3560). Pay by M-Pesa in KSh and get your files by email.">
+<meta name="twitter:image" content="https://nolimitbeats3560.win/og-image.png">
 <link rel="canonical" href="https://nolimitbeats3560.win/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0f11'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23d8a24a' font-family='Arial' font-weight='700'%3EN%3C/text%3E%3C/svg%3E">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {
@@ -19,7 +29,15 @@
   {
    "@type": "WebSite",
    "name": "NO LIMIT BEATS",
-   "url": "https://nolimitbeats3560.win/"
+   "url": "https://nolimitbeats3560.win/",
+   "alternateName": [
+    "No Limit Beats",
+    "No Limit Beats 3560",
+    "nolimitbeats3560",
+    "nolimitbeats"
+   ],
+   "description": "Buy lease or purchase licences for beats by G STAR at NO LIMIT BEATS (nolimitbeats3560). Pay by M-Pesa in KSh and get your files by email.",
+   "inLanguage": "en"
   },
   {
    "@type": "MusicGroup",
@@ -28,7 +46,12 @@
    "sameAs": [
     "https://open.spotify.com/artist/2ovfJYlg9tjcnZBTozMUFU",
     "https://music.apple.com/ke/artist/g-star/1795283137",
-    "https://youtube.com/@g_star_3560"
+    "https://youtube.com/@g_star_3560",
+    "https://www.instagram.com/starborn_stubborn3560/",
+    "https://www.youtube.com/@g_star_3560"
+   ],
+   "alternateName": [
+    "G STAR★"
    ]
   }
  ]
@@ -118,7 +141,7 @@ form.box{display:grid;gap:.7rem;margin-top:1.4rem}
 <main id="top">
 <section class="hero">
 <div class="wrap">
-<h1>Instrumentals you can license today.</h1>
+<h1>NO LIMIT BEATS: instrumentals you can license today.</h1>
 <p class="lede" id="intro"></p>
 <div class="row">
 <a class="btn solid" href="#beats">Browse beats</a>
@@ -197,6 +220,7 @@ form.box{display:grid;gap:.7rem;margin-top:1.4rem}
 <a href="licensing.html">Licensing terms</a>
 </nav>
 <p class="meta">&copy; 2026 <span id="copy"></span>. All rights reserved.</p>
+<p class="meta">Also known as No Limit Beats 3560, nolimitbeats3560 and nolimitbeats. Beats by G STAR★.</p>
 </footer>
 </main>
 
@@ -283,7 +307,7 @@ function bars(seed,n){
 
 function trackRow(b){
   return `<article class="track">
-    <div class="cov"><img src="covers/${b.id}.jpg" alt=""><button data-prev="${b.id}" aria-label="Preview ${b.title}">Preview</button></div>
+    <div class="cov"><img src="covers/${b.id}.jpg" alt="${b.title} cover" onerror="this.style.display='none'"><button data-prev="${b.id}" aria-label="Preview ${b.title}">Preview</button></div>
     <div><h3>${b.title}</h3>
       <p class="meta">${[b.genre,b.bpm?b.bpm+' BPM':'',b.key,b.mood].filter(Boolean).join(', ')}</p>${b.offer?'<p class="meta"><strong>Launch offer</strong> on purchase</p>':''}
       <p class="meta">${(b.tags||[]).map(t=>'#'+t).join(' ')}</p>
@@ -375,15 +399,23 @@ $('licForm').onsubmit=e=>{
 // Player
 const pp=$('pp'),seek=$('seek'),ttl=$('ttl'),tm=$('tm');
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+let previewWant=null;
+function startPreview(){
+  const p=audio.play();
+  pp.textContent='Pause';
+  if(p&&p.catch) p.catch(err=>{
+    if(err&&err.name==='AbortError') audio.addEventListener('canplay',()=>{audio.play().catch(()=>{});},{once:true});
+    else pp.textContent='Play';
+  });
+}
 function play(id,src,title){
-  if(loaded!==id){audio.src=src;loaded=id;}
+  if(loaded!==id){previewWant=src;audio.pause();audio.src=src;audio.load();loaded=id;}
   ttl.textContent=title;
   pp.disabled=false;
-  audio.play().catch(()=>{});
-  pp.textContent='Pause';
+  startPreview();
 }
 pp.onclick=()=>{
-  if(audio.paused){audio.play().catch(()=>{});pp.textContent='Pause';}
+  if(audio.paused) startPreview();
   else{audio.pause();pp.textContent='Play';}
 };
 audio.ontimeupdate=()=>{
@@ -391,7 +423,7 @@ audio.ontimeupdate=()=>{
   tm.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
 };
 audio.onended=()=>{pp.textContent='Play';};
-audio.onerror=()=>{ttl.textContent='Preview not found. Check the file path for this beat in beats.js.';};
+audio.onerror=()=>{if(audio.getAttribute('src')===previewWant) ttl.textContent='Preview not found. Check the file path for this beat in beats.js.';};
 seek.oninput=()=>{if(audio.duration) audio.currentTime=seek.value/100*audio.duration;};
 
 // Clicks
