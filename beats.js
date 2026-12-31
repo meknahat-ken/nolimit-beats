@@ -7,6 +7,7 @@
 // Example:
 // {id:'your-beat',title:'Your Beat Title',prices:{lease:3000,purchase:5000},offer:'launch'},
 const BEATS=[
+{id:'crazy-01',file:'previews/crazy-01.mp3',title:'CRAZY 01',prices:{lease:3000,purchase:5000},offer:'launch'},
 {id:'ni-genje',file:'previews/ni-genje.mp3',title:'NI GENJE',prices:{lease:3000,purchase:5000},offer:'launch'},
 {id:'back2it',file:'previews/back2it.mp3',title:'BACK2IT',prices:{lease:3000,purchase:5000},offer:'launch'},
 {id:'bakula',file:'previews/bakula.mp3',title:'BAKULA',prices:{lease:3000,purchase:5000},offer:'launch'},
